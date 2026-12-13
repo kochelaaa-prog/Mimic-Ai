@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "NexTranslat — переводчик с ИИ",
+  "version": "8.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dashboard.html",
+        "dashboard.js",
+        "video/*",
+        "google-gemini-theme.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.google.com/*",
+        "*://*.google.ru/*"
+      ],
+      "css": [
+        "google-gemini-theme.css"
+      ],
+      "js": [
+        "google-theme.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "mimic-translate-on": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Включить перевод страницы"
+    },
+    "mimic-translate-off": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "Выключить перевод страницы"
+    },
+    "mimic-translate-toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Переключить перевод страницы"
+    }
+  }
+}
